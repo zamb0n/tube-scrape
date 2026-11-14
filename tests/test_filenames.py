@@ -3,17 +3,17 @@ import pytest
 from tube_scrape import downloader
 from tube_scrape.downloader import safe_filename_stem
 
-VID = "dQw4w9WgXcQ"
+VID = "jNQXAC9IVRw"
 
 
 @pytest.mark.parametrize(
     ("title", "expected"),
     [
         ("Me at the zoo", "Me at the zoo"),
-        ("AC/DC - Back In Black (Official Video)", "AC DC - Back In Black Official Video"),
-        ("Don't Stop Me Now", "Dont Stop Me Now"),
-        ("Don’t Stop", "Dont Stop"),
-        ("Beyoncé — Café Déjà Vu", "Beyonce Cafe Deja Vu"),
+        ("Rock/Pop - Live At The Venue (Official)", "Rock Pop - Live At The Venue Official"),
+        ("Don't Forget To Subscribe", "Dont Forget To Subscribe"),
+        ("Don’t Panic", "Dont Panic"),
+        ("Chloé — Café Déjà Vu", "Chloe Cafe Deja Vu"),
         ('What?! <Live> "2024" | 4K * HDR', "What Live 2024 4K HDR"),
         ("🔥 Top 10 🔥", "Top 10"),
         ("  --__ spaced   out __--  ", "spaced out"),

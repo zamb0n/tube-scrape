@@ -11,7 +11,7 @@ from tube_scrape.config import Settings
 from tube_scrape.main import create_app
 from tube_scrape.schemas import MediaKind, VideoInfo
 
-VID = "dQw4w9WgXcQ"
+VID = "jNQXAC9IVRw"
 URL = f"https://youtu.be/{VID}"
 
 
@@ -35,7 +35,7 @@ def fake_download(url: str, opts: dict) -> Path:
         hook(
             {"status": "downloading", "filename": "x", "downloaded_bytes": done, "total_bytes": 100}
         )
-    path = out_dir / "Test Video [dQw4w9WgXcQ].mp4"
+    path = out_dir / "Test Video [jNQXAC9IVRw].mp4"
     path.write_bytes(b"fake-media")
     return path
 

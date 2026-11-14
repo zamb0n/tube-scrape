@@ -2,7 +2,7 @@ import pytest
 
 from tube_scrape.validation import InvalidURLError, canonical_url, extract_video_id
 
-VID = "dQw4w9WgXcQ"
+VID = "jNQXAC9IVRw"
 
 
 @pytest.mark.parametrize(

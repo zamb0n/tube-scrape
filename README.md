@@ -77,7 +77,7 @@ uv run ruff format .
 
 Keep yt-dlp up to date, because YouTube changes often: `uv lock --upgrade-package yt-dlp && uv sync`.
 
-## Legal
+## License & legal
 
-This is for personal use with content you have the right to download. Respect copyright and
-YouTube's Terms of Service.
+Released under the [MIT License](LICENSE). This is for personal use with content you have
+the right to download. Respect copyright and YouTube's Terms of Service.
