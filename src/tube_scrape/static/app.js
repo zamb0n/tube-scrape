@@ -96,7 +96,7 @@ async function api(path, { method = "GET", body } = {}) {
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError("Can't reach the server. Is it still running?");
+    throw new ApiError("The operator isn't answering. Is the server still running?");
   }
   if (res.status === 204) return null;
   const data = await res.json().catch(() => null);
@@ -148,7 +148,7 @@ async function loadInfo() {
   const url = els.url.value.trim();
   els.formError.textContent = "";
   if (!url) {
-    els.formError.textContent = "Paste a YouTube link to get started.";
+    els.formError.textContent = "Nothing to decode — paste a YouTube link first.";
     els.url.focus();
     return;
   }
@@ -229,7 +229,7 @@ async function startDownload() {
     state.autoSave.add(job.id);
     upsertJob(job);
     syncQueueChrome();
-    toast(`Queued “${truncate(job.title, 48)}” as ${job.label}`);
+    toast(`Extraction queued: “${truncate(job.title, 48)}” as ${job.label}`);
   } catch (err) {
     toast(err.message, { error: true });
   } finally {
@@ -243,12 +243,12 @@ const truncate = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 function statusText(job) {
   switch (job.status) {
-    case "queued": return "Waiting in queue…";
-    case "downloading": return `${job.stage || "Downloading"} · ${job.progress.toFixed(0)}%`;
+    case "queued": return "Holding for an open line…";
+    case "downloading": return `${job.stage || "Pulling stream"} · ${job.progress.toFixed(0)}%`;
     case "processing": return `${job.stage || "Processing"}…`;
     case "completed": return `Ready · ${job.filename}`;
-    case "failed": return job.error || "Download failed.";
-    case "cancelled": return "Cancelled";
+    case "failed": return job.error || "Extraction failed.";
+    case "cancelled": return "Aborted";
     default: return job.status;
   }
 }
@@ -306,7 +306,7 @@ function upsertJob(job) {
 function onTransition(job) {
   if (job.status === "completed") {
     if (state.autoSave.delete(job.id)) $(".save", els.jobs.querySelector(`[data-id="${CSS.escape(job.id)}"]`)).click();
-    toast(`Done: ${truncate(job.title, 56)}`);
+    toast(`Extraction complete: ${truncate(job.title, 56)}`);
   } else if (job.status === "failed") {
     toast(`Failed: ${truncate(job.error || job.title, 80)}`, { error: true, timeout: 6000 });
   }
@@ -362,8 +362,8 @@ function setConn(stateName, label) {
 
 function connectEvents() {
   const source = new EventSource("/api/jobs/events");
-  source.addEventListener("open", () => setConn("live", "Live"));
-  source.addEventListener("error", () => setConn("down", "Reconnecting"));
+  source.addEventListener("open", () => setConn("live", "On the line"));
+  source.addEventListener("error", () => setConn("down", "Redialing…"));
   source.addEventListener("jobs", (e) => {
     try { renderJobs(JSON.parse(e.data)); } catch (err) { console.error("Bad job payload", err); }
   });

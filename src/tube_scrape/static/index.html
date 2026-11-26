@@ -4,15 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#050507">
+  <meta name="theme-color" content="#000000">
   <title>tube·scrape</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="app.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="app.css?v=5">
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
-  <div class="glow" aria-hidden="true"></div>
-
   <header class="topbar">
     <a class="brand" href="/" aria-label="tube·scrape home">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
@@ -22,14 +20,14 @@
       <span>tube<span class="dot">·</span>scrape</span>
     </a>
     <span class="conn" id="conn" data-state="connecting" title="Server connection">
-      <span class="conn-dot"></span><span class="conn-label">Connecting</span>
+      <span class="conn-dot"></span><span class="conn-label">Dialing…</span>
     </span>
   </header>
 
   <main>
     <section class="hero">
-      <h1>Paste a link.<br><em>Keep the video.</em></h1>
-      <p class="lede">Download YouTube videos as MP4 or rip the audio. It all runs on your own machine.</p>
+      <h1>Jack in. <em>Rip the stream.</em></h1>
+      <p class="lede">Paste a YouTube link and pull the video — or just the audio — down the wire. Your machine does the work; your disk keeps the file.</p>
 
       <form class="url-form" id="url-form" novalidate>
         <label class="visually-hidden" for="url">YouTube URL</label>
@@ -43,7 +41,7 @@
           <kbd class="hint" aria-hidden="true">/</kbd>
         </div>
         <button type="submit" class="btn primary" id="fetch-btn">
-          <span class="btn-label">Fetch</span><span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label">Decode</span><span class="spinner" aria-hidden="true"></span>
         </button>
       </form>
       <p class="form-error" id="form-error" role="alert"></p>
@@ -84,24 +82,24 @@
 
         <button type="button" class="btn primary wide" id="download-btn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-          <span class="btn-label">Download</span><span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label">Extract</span><span class="spinner" aria-hidden="true"></span>
         </button>
       </div>
     </section>
 
     <section class="queue" aria-labelledby="queue-title">
       <div class="queue-head">
-        <h2 id="queue-title">Downloads <span class="count" id="job-count">0</span></h2>
-        <button type="button" class="btn ghost small" id="clear-btn" hidden>Clear finished</button>
+        <h2 id="queue-title">Extractions <span class="count" id="job-count">0</span></h2>
+        <button type="button" class="btn ghost small" id="clear-btn" hidden>Flush finished</button>
       </div>
       <ul class="jobs" id="jobs" aria-live="polite"></ul>
-      <p class="empty" id="empty">Nothing here yet. Your downloads will show up in this list.</p>
+      <p class="empty" id="empty">Nothing on the wire yet. Decode a link above, then hit Extract.</p>
     </section>
   </main>
 
   <footer class="footer">
-    Powered by <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener noreferrer">yt-dlp</a>.
-    Please respect creators' rights and YouTube's Terms of Service.
+    Wired to <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener noreferrer">yt-dlp</a>.
+    Respect creators' rights and YouTube's Terms of Service — even outside the Matrix.
   </footer>
 
   <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
