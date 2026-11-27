@@ -67,6 +67,23 @@ browser ──POST /api/info────────▶ FastAPI ──▶ yt-dlp
 - A strict CSP is set and the UI never uses `innerHTML` with remote data.
 - Files are only served from inside the download directory, and each job gets its own folder.
 
+## MCP server (for AI models)
+
+An optional [MCP](https://modelcontextprotocol.io/) server exposes the downloader as tools
+(`get_video_info`, `download_video`, `download_audio`, `list_downloads`) over stdio, so AI
+agents like Claude can use it. It shares the web app's strict URL validation and yt-dlp
+wrapper, but saves files to `TUBE_MCP_DOWNLOAD_DIR` (default `~/Downloads/tube-scrape`)
+and never deletes them.
+
+```bash
+uv sync --extra mcp
+uv run --extra mcp tube-scrape-mcp        # stdio transport; run it from an MCP client
+```
+
+Claude Code picks the server up automatically from this repo's [.mcp.json](.mcp.json).
+For other clients, register the command above. Download tools block until the file is
+ready and return its path.
+
 ## Development
 
 ```bash

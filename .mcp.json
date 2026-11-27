@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tube-scrape": {
+      "command": "uv",
+      "args": ["run", "--extra", "mcp", "tube-scrape-mcp"]
+    }
+  }
+}

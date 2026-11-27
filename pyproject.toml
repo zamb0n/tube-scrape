@@ -13,14 +13,19 @@ dependencies = [
     "yt-dlp[default]>=2025.11.12",
 ]
 
+[project.optional-dependencies]
+mcp = ["mcp>=2"]
+
 [project.scripts]
 tube-scrape = "tube_scrape.__main__:main"
+tube-scrape-mcp = "tube_scrape.mcp_server:main"
 
 [dependency-groups]
 dev = [
     "pytest>=8.3",
     "httpx2>=2.16",
     "ruff>=0.7",
+    "mcp>=2",
 ]
 
 [build-system]
